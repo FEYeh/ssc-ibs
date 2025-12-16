@@ -1,0 +1,95 @@
+{
+  "name": "ssc-ibs",
+  "displayName": "SSC IBS",
+  "description": "Provide templates code that meet design & code standards, with continuous updates.",
+  "version": "1.0.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FEYeh/ssc-ibs.git"
+  },
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "IBS",
+    "ibs",
+    "SSC",
+    "ssc",
+    "studio",
+    "build",
+    "intelli",
+    "intelligent",
+    "intelli build studio",
+    "IntelliBuild Studio",
+    "SSC IntelliBuild Studio",
+    "intellibuild",
+    "intellibuild studio"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "template-market.ibs",
+        "title": "Open IntelliBuild Studio"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "template-market.ibs",
+          "when": "explorerResourceIsFolder"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && npm run compile:view",
+    "compile": "tsc -p ./",
+    "compile:view": "webpack --mode development",
+    "watch": "tsc -watch -p ./ && npm webpack --watch",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "publish:vscode": "vsce publish --no-dependencies",
+    "publish:openvsx": "ovsx publish",
+    "publish:both": "./publish-both.sh"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.3",
+    "@types/node": "18.x",
+    "@types/react": "^17.0.1",
+    "@types/react-dom": "^17.0.0",
+    "@types/react-router-dom": "^5.1.7",
+    "@types/vscode": "^1.84.0",
+    "@typescript-eslint/eslint-plugin": "^8.38.0",
+    "@typescript-eslint/parser": "^8.38.0",
+    "@vscode/test-electron": "^2.3.6",
+    "css-loader": "^7.1.2",
+    "eslint": "^8.52.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "glob": "^11.0.2",
+    "less": "^4.4.2",
+    "less-loader": "^12.3.0",
+    "mocha": "^11.6.0",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.2.2",
+    "webpack": "^5.99.9",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "axios": "^1.9.0",
+    "react": "^17.0.1",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "react-dom": "^17.0.1",
+    "react-router-dom": "^5.2.0"
+  },
+  "icon": "logo.png",
+  "publisher": "FEYeh"
+}
